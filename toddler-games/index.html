@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toddler Fun: Learn & Play</title>
+    <meta name="description" content="Interactive learning games for toddlers: colors, shapes, animals, ABC tracing, counting, memory." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 aria-label="Toddler Fun: Learn and Play">
+        🥳 Toddler Fun <span class="sub">Learn & Play</span>
+      </h1>
+      <button id="voice-toggle" class="secondary" aria-pressed="true" title="Toggle Voice">🔊 Voice: On</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Mini Games">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="home">🏠 Home</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="colors">🎨 Colors & Shapes</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="animals">🐾 Animal Sounds</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="abc">🔤 ABC Tracing</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="count">🔢 Counting</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="memory">🧠 Memory</button>
+    </nav>
+
+    <main>
+      <section id="home" class="panel active" role="tabpanel" aria-labelledby="tab-home">
+        <div class="hero">
+          <p>Tap a game above to start! Everything is big, colorful and safe for little hands.</p>
+          <ul class="feature-list">
+            <li>🎨 Learn colors and shapes</li>
+            <li>🐮 Hear animal sounds</li>
+            <li>✍️ Trace ABC letters</li>
+            <li>🔢 Count friendly objects</li>
+            <li>🧠 Play memory match</li>
+          </ul>
+          <button class="primary" data-tab-jump="colors">Start Playing ➜</button>
+        </div>
+      </section>
+
+      <section id="colors" class="panel" role="tabpanel">
+        <div class="panel-header">
+          <h2>Colors & Shapes</h2>
+          <div class="prompt" id="colors-prompt">Listen and tap the right one!</div>
+          <div class="controls">
+            <button class="secondary" id="colors-new">New Prompt</button>
+            <button class="secondary" id="colors-practice">Free Play</button>
+          </div>
+        </div>
+        <div class="grid" id="colors-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="animals" class="panel" role="tabpanel">
+        <div class="panel-header">
+          <h2>Animal Sounds</h2>
+          <div class="prompt" id="animals-prompt">Tap an animal 🐾</div>
+        </div>
+        <div class="grid" id="animals-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="abc" class="panel" role="tabpanel">
+        <div class="panel-header">
+          <h2>ABC Tracing</h2>
+          <div class="prompt" id="abc-prompt">Trace the letter</div>
+          <div class="controls">
+            <label class="picker">Letter: <select id="abc-letter"></select></label>
+            <button class="secondary" id="abc-clear">Clear</button>
+          </div>
+        </div>
+        <div class="trace-wrap">
+          <canvas id="trace-canvas" width="720" height="420" aria-label="Tracing canvas"></canvas>
+        </div>
+      </section>
+
+      <section id="count" class="panel" role="tabpanel">
+        <div class="panel-header">
+          <h2>Counting</h2>
+          <div class="prompt" id="count-prompt">How many?</div>
+          <div class="controls">
+            <button class="secondary" id="count-new">New</button>
+          </div>
+        </div>
+        <div class="count-area">
+          <div id="count-items" class="count-items"></div>
+          <div id="count-choices" class="count-choices"></div>
+        </div>
+      </section>
+
+      <section id="memory" class="panel" role="tabpanel">
+        <div class="panel-header">
+          <h2>Memory Match</h2>
+          <div class="prompt" id="memory-prompt">Find the pairs!</div>
+          <div class="controls">
+            <button class="secondary" id="memory-new">Shuffle</button>
+          </div>
+        </div>
+        <div id="memory-grid" class="memory-grid" aria-live="polite" aria-label="Memory cards"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Made with ❤️ for little learners</span>
+      <button class="secondary" id="fullscreen">⛶ Fullscreen</button>
+    </footer>
+
+    <canvas id="confetti" class="confetti" width="1" height="1" aria-hidden="true"></canvas>
+
+    <script src="app.js"></script>
+  </body>
+</html>
